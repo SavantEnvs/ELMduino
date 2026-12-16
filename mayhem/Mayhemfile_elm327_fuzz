@@ -1,0 +1,11 @@
+project: savantenvs/ELMduino
+target: elm327_fuzz
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/elm327_fuzz/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_elm327
+    libfuzzer: true
+    timeout: 5
